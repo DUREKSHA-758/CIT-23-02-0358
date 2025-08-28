@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  countdown-web:
+    build: ./app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - countdown-db
+    networks:
+      - countdown-network
+    restart: unless-stopped
+
+  countdown-db:
+    image: mongo:7
+    volumes:
+      - countdown-db-data:/data/db
+    networks:
+      - countdown-network
+    restart: unless-stopped
+
+volumes:
+  countdown-db-data:
+
+networks:
+  countdown-network:
